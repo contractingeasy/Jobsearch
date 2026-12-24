@@ -65,9 +65,10 @@ app.delete('/api/feeds/:id', async (req, res) => {
 });
 
 app.get('/api/jobs', async (req, res) => {
-  const feeds = await feedStore.getAll();
+  const { keywords, location, source } = req.query;
+  const feeds = source === 'sample' ? [] : await feedStore.getAll();
   const result = await aggregateJobs(
-    { keywords: req.query.keywords, location: req.query.location },
+    { keywords, location, source },
     feeds,
     { rssOptions: { parser: rssParser } }
   );

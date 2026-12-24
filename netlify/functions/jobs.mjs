@@ -22,8 +22,9 @@ export default async (req) => {
   const keywords = url.searchParams.get('keywords') || undefined;
   const location = url.searchParams.get('location') || undefined;
 
-  const feeds = await feedStore.getAll();
-  const result = await aggregateJobs({ keywords, location }, feeds, {
+  const source = url.searchParams.get('source');
+  const feeds = source === 'sample' ? [] : await feedStore.getAll();
+  const result = await aggregateJobs({ keywords, location, source }, feeds, {
     rssOptions: { parser: rssParser },
   });
 

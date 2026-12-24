@@ -47,6 +47,14 @@ npm test
 
 Without a key configured, Reed results are simply skipped — RSS feed sources still work.
 
+### The [Jobs API](https://thejobsapi.com/) (optional)
+
+In **Find Jobs**, choose **Try with free sample jobs** to search a shared sample of 500 US jobs refreshed daily at midnight UTC. No account or key is needed. This search runs separately from Reed and RSS.
+
+**Connect your account** by setting `THEJOBSAPI_KEY` in the server environment before starting the app. Choose **Include The Jobs API** to add UK results to Reed and RSS. Use a job title and an optional city, for example `developer` and `Glasgow`. Each search uses up to three requests and 25 postings. The account needs UK access. Full search has a free 14-day trial, then requires a subscription.
+
+Only configure the key on a trusted deployment. Anyone with access to the app can use the account's search allowance. The default Reed and RSS search never uses this key.
+
 ## Deployment (Netlify)
 
 The app also runs on [Netlify](https://www.netlify.com/) as static files + serverless functions, using [Netlify Blobs](https://docs.netlify.com/blobs/overview/) for storage instead of the local JSON file.
