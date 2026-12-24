@@ -48,6 +48,7 @@ h1 {
 }
 
 #job-search-form input,
+#job-search-form select,
 #feed-form input {
   padding: 0.4rem;
   font-size: 1rem;

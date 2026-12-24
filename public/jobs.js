@@ -20,9 +20,18 @@ tabButtons.forEach((button) => {
 activateTab('applications');
 
 const jobSearchForm = document.getElementById('job-search-form');
+const jobSource = document.getElementById('job-source');
+const places = document.getElementById('job-places');
 const jobsBody = document.getElementById('jobs-body');
 const jobSearchError = document.getElementById('job-search-error');
 const jobSearchEmpty = document.getElementById('job-search-empty');
+
+jobSource.addEventListener('change', () => {
+  places.replaceChildren();
+  jobsBody.replaceChildren();
+  jobSearchEmpty.hidden = true;
+  clearJobSearchError();
+});
 
 const feedForm = document.getElementById('feed-form');
 const feedsList = document.getElementById('feeds-list');
@@ -98,11 +107,14 @@ async function searchJobs() {
   const keywords = document.getElementById('job-keywords').value;
   const location = document.getElementById('job-location').value;
 
+  const source = jobSource.value;
   const params = new URLSearchParams();
+  if (source) params.set('source', source);
   if (keywords) params.set('keywords', keywords);
   if (location) params.set('location', location);
 
   const response = await fetch(`/api/jobs?${params.toString()}`);
+  if (jobSource.value !== source) return;
   if (!response.ok) {
     showJobSearchError('Failed to search for jobs.');
     return;
@@ -110,12 +122,17 @@ async function searchJobs() {
 
   const { jobs, errors } = await response.json();
 
+  if (source && jobs.length) {
+    const locations = jobs.filter((job) => job.id.startsWith('thejobsapi-')).flatMap((job) => job.location.split(' / '));
+    places.replaceChildren(...Array.from(new Set(locations), (place) => new Option(place, place)));
+  }
+
   if (errors && errors.length > 0) {
     showJobSearchError(errors.join(' | '));
   }
 
   if (jobs.length === 0) {
-    jobSearchEmpty.textContent = 'No jobs found. Try different keywords, or add an RSS feed source below.';
+    jobSearchEmpty.textContent = source === 'sample' ? 'No matching jobs in the US sample.' : 'No jobs found. Try different keywords, or add an RSS feed source below.';
     jobSearchEmpty.hidden = false;
     return;
   }

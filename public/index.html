@@ -62,8 +62,14 @@
 
     <section id="tab-find-jobs" class="tab-panel" hidden>
       <form id="job-search-form">
+        <select id="job-source" aria-label="Job sources">
+          <option value="">Reed and RSS</option>
+          <option value="sample">Try with free sample jobs (US only)</option>
+          <option value="uk">Include The Jobs API (UK account)</option>
+        </select>
         <input type="text" id="job-keywords" placeholder="Keywords (e.g. software engineer)" />
-        <input type="text" id="job-location" placeholder="Location (optional)" />
+        <input type="text" id="job-location" list="job-places" placeholder="Location (optional)" />
+        <datalist id="job-places"></datalist>
         <button type="submit">Search</button>
       </form>
 
